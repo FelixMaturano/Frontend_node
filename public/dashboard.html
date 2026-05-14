@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Biblioteca</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f7f6; margin: 0; padding: 20px; color: #333; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 20px; }
+        .header h2 { margin: 0; color: #2c3e50; }
+        
+        button { border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; color: white; }
+        .btn-rojo { background-color: #e74c3c; }
+        .btn-azul { background-color: #3498db; }
+        .btn-verde { background-color: #2ecc71; }
+        .btn-amarillo { background-color: #f1c40f; color: #333; }
+        
+        /* Estilos del Formulario */
+        .form-container { background: #f9f9f9; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #ddd; }
+        .form-container input { padding: 8px; margin: 5px; border: 1px solid #ccc; border-radius: 4px; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #3498db; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>📚 Dashboard de la Biblioteca</h2>
+            <button class="btn-rojo" id="btnCerrarSesion">Cerrar Sesión</button>
+        </div>
+        
+        <!-- Formulario para CREAR y EDITAR -->
+        <div class="form-container">
+            <h3 id="tituloFormulario">Agregar Nuevo Libro</h3>
+            <form id="formLibro">
+                <input type="hidden" id="libro_id"> <!-- ID oculto para saber si editamos o creamos -->
+                <input type="text" id="titulo" placeholder="Título del libro" required>
+                <input type="text" id="autor" placeholder="Autor" required>
+                <input type="text" id="editorial" placeholder="Editorial" required>
+                <input type="number" id="numero_paginas" placeholder="N° Páginas" required>
+                <input type="date" id="fecha_publicacion" required>
+                
+                <button type="submit" class="btn-verde" id="btnGuardar">Guardar</button>
+                <button type="button" class="btn-rojo" id="btnCancelar" style="display:none;">Cancelar</button>
+            </form>
+        </div>
+        
+        <h3>Listado de Libros</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th><th>Título</th><th>Autor</th><th>Editorial</th><th>Páginas</th><th>Fecha Pub.</th>
+                    <th>Acciones</th> <!-- Nueva columna -->
+                </tr>
+            </thead>
+            <tbody id="cuerpoTabla">
+                <tr><td colspan="7" style="text-align: center;">Cargando datos...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

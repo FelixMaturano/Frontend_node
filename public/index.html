@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Frontend</title>
+</head>
+<body>
+    <h2>Iniciar Sesión</h2>
+    <form id="loginForm">
+        <label>Email:</label><br>
+        <input type="email" id="email" value="admin@sis258.com" required><br><br>
+        
+        <label>Contraseña:</label><br>
+        <input type="password" id="password" value="password" required><br><br>
+        
+        <button type="submit">Entrar</button>
+    </form>
+    <p id="mensajeError" style="color: red;"></p>
+
+    <!-- Vinculamos nuestro archivo JS -->
+    <script src="login.js"></script>
+</body>
+</html>
