@@ -35,10 +35,11 @@
         <div class="form-container">
             <h3 id="tituloFormulario">Agregar Nuevo Libro</h3>
             <form id="formLibro">
-                <input type="hidden" id="libro_id"> <!-- ID oculto para saber si editamos o creamos -->
+                <input type="hidden" id="libro_id" value=""> <!-- ID oculto para saber si editamos o creamos -->
                 <input type="text" id="titulo" placeholder="Título del libro" required>
                 <input type="text" id="autor" placeholder="Autor" required>
                 <input type="text" id="editorial" placeholder="Editorial" required>
+                <input type="text" id="isbn">
                 <input type="number" id="numero_paginas" placeholder="N° Páginas" required>
                 <input type="date" id="fecha_publicacion" required>
                 
